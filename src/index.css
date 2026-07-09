@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Serenity Spa — warm blush + lavender luxury (light) */
+    --background: 33 43% 96%;        /* warm cream */
+    --foreground: 330 24% 18%;       /* deep plum */
+    --card: 0 0% 100%;
+    --card-foreground: 330 24% 18%;
+    --primary: 336 46% 58%;          /* rose */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 336 40% 94%;        /* blush */
+    --secondary-foreground: 330 24% 22%;
+    --muted: 30 24% 92%;
+    --muted-foreground: 327 10% 42%;
+    --accent: 258 33% 66%;           /* lavender */
+    --accent-foreground: 0 0% 100%;
+    --gold: 35 42% 54%;              /* soft gold */
+    --border: 330 28% 89%;
+    --input: 330 28% 89%;
+    --ring: 336 46% 58%;
+    --radius: 1rem;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: #04050a; /* koyu sinematik zemin (overscroll için) */
+    color: hsl(var(--foreground));
+    font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.2);
+  }
+}
+
+@layer utilities {
+  .font-serif {
+    font-family: "Playfair Display", ui-serif, Georgia, serif;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  /* soft grain texture for luxury depth */
+  .grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
